@@ -5,6 +5,7 @@ exports.LoginPage = class LoginPage{
         this.username_textbox = page.getByRole('textbox', { name: 'Username' })
         this.password_textbox = page.getByRole('textbox', { name: 'Password' })
         this.login_button = page.getByRole('button', { name: ' Login' })
+        this.flashMessage = page.locator('#flash');
     }
 
     async gotoLoginPage(){
@@ -15,6 +16,10 @@ exports.LoginPage = class LoginPage{
         await this.username_textbox.fill(username)
         await this.password_textbox.fill(password)
         await this.login_button.click()
+    }
+
+    async getFlashMessage(){
+        return await this.flashMessage.textContent();
     }
     
 } 
